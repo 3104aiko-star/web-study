@@ -1,17 +1,19 @@
 /*ページ全体の基本設定*/
-body {
-    background-color: #ffffff;
-    color: #333333;
-    font-family: sans-serif;
-    margin: 0;
+
+:root {
+  --main-color: #65B9C7;
+  --sub-color: #EAF6F7;
+  --accent-color: #17647A;
+  --base-color: #F7F4EE;
+  --text-color: #39494D;
 }
-/*ヘッダーのスタイル*/
-header {
-    background-color: #2274c0;
-    color: #fff;
-    font-size: 40px;
-    padding: 20px;
-    text-align: center;
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: var(--text-color);
+  background-color: var(--base-color);
+  line-height: 1.8;
 }
 .site-title {
     font-size: 40px;
@@ -165,3 +167,169 @@ img {
     color: #000000;
     text-decoration: none;
 }
+/* ヘッダー */
+.header {
+  background-color: var(--main-color);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 16px;
+}
+/* ロゴ */
+.logo {
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+/* 見出し */
+h2 {
+  color: var(--accent-color);
+}
+
+
+/* セクションの背景 */
+.services {
+  background-color: var(--sub-color);
+}
+
+/* ナビゲーション */
+.navigation ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navigation li {
+  padding: 0;
+}
+
+.navigation a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ロゴ */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 65px;
+  height: auto;
+  display: block;
+}
+
+/* メインビジュアル全体 */
+.hero {
+  background-color: var(--sub-color);
+  min-height: 500px;
+  padding: 80px 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 中身をまとめる箱 */
+.hero-content {
+  max-width: 800px;
+}
+
+/* 英語の小さな見出し */
+.hero-subtitle {
+  color: var(--accent-color);
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+/* メインの見出し */
+.hero h2 {
+  color: var(--accent-color);
+  font-size: 38px;
+  line-height: 1.6;
+  margin: 25px 0;
+}
+
+/* 説明文 */
+.hero-description {
+  color: var(--text-color);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+/* お申し込みボタン */
+.hero-button {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: white;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* ボタンにマウスを乗せたとき */
+.hero-button:hover {
+  background-color: var(--main-color);
+}
+
+/* スマートフォン・小さな画面向け */
+@media (max-width: 768px) {
+
+  /* メインビジュアル全体 */
+  .hero {
+    min-height: auto;
+    padding: 60px 7%;
+  }
+
+  /* メインの見出し */
+  .hero h2 {
+    font-size: 28px;
+    line-height: 1.5;
+  }
+
+  /* 説明文 */
+  .hero-description {
+    font-size: 14px;
+  }
+
+  /* お申し込みボタン */
+  .hero-button {
+    padding: 12px 24px;
+  }
+
+}
+
+/* スマートフォンのヘッダー */
+@media (max-width: 768px) {
+
+  /* ヘッダー全体 */
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 7%;
+  }
+
+  /* ナビゲーション */
+  .navigation ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* メニューの文字 */
+  .navigation a {
+    font-size: 12px;
+  }
+
+}
+

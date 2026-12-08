@@ -93,11 +93,6 @@ section {
     font-size: 16px;
     text-align: center;
 }
-@media(max-width: 600px) {
-    body {
-        background-color: #dd7676;
-    }
-}
 /*サービス全体*/
 .services {
     padding: 40px;

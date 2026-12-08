@@ -1,0 +1,167 @@
+/*ページ全体の基本設定*/
+body {
+    background-color: #ffffff;
+    color: #333333;
+    font-family: sans-serif;
+    margin: 0;
+}
+/*ヘッダーのスタイル*/
+header {
+    background-color: #2274c0;
+    color: #fff;
+    font-size: 40px;
+    padding: 20px;
+    text-align: center;
+}
+.site-title {
+    font-size: 40px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: #2274c0; 
+}
+h2 {
+    font-size: 26px;
+}
+section {
+    padding: 3px;
+    margin: 3px;
+}
+p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+a {
+    color: #000000;
+    text-decoration: none;
+}
+.button{
+    color:#9d8111;
+    text-decoration: none;
+}
+footer {
+    background-color: #2274c0;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+section {
+    width: 60%;
+    margin: 30px auto;
+    padding: 50px;
+    background-color: #f2f2f2;
+}
+.menu {
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 3px;
+    background-color: #f2f2f2;
+}
+.grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.grid-item {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+}
+.grid-item h3 {
+    color: #2274c0;
+    font-size: 20px;
+    margin:0;
+    padding: 0;
+    text-align: center;
+}
+.grid-item p {
+    color: #333333;
+    line-height: 1.5;
+}
+.highlight {
+    background-color: #1582a9;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+}
+@media(max-width: 600px) {
+    body {
+        background-color: #dd7676;
+    }
+}
+/*サービス全体*/
+.services {
+    padding: 40px;
+    background-color: #f9f9f9;
+}
+/*サービスを並べる親要素*/
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+/*個々のサービス*/
+.grid-item {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+}
+/*スマートフォンサービス*/
+@media (max-width: 600px) {
+    .services {
+     padding: 10px;
+    }
+    .grid{
+        grid-template-columns: 1fr;
+    }
+}
+/*画像のレスポンシブ対応*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*スマートフォン対応*/
+@media (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }   
+    section {
+        padding: 20px;
+    }
+}
+
+/*メニューボタン*/
+#menuButton {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+/*ナビゲーション*/
+#navigation {
+    display: none;
+}
+/*メニューが開いた状態*/
+#navigation.active {
+    display: block;
+}
+/*メニュー項目*/
+#navigation ul {
+    list-style: none;
+    padding: 0;
+}
+#navigation li {
+    padding: 15px;
+}
+#navigation a {
+    color: #000000;
+    text-decoration: none;
+}

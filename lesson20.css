@@ -1,0 +1,650 @@
+
+/* =================================
+   シン-心-事業所
+   DESIGN SYSTEM
+================================= */
+
+/* 1. カラーシステム */
+
+:root {
+
+  /* ブランドカラー */
+  --color-primary: #669B9A;
+
+  /* サブカラー */
+  --color-secondary: #D8E9E7;
+
+  /* 背景色 */
+  --color-background: #F8F8F4;
+
+  /* 文字色 */
+  --color-text: #354D50;
+
+  /* 白 */
+  --color-white: #FFFFFF;
+
+
+  /* 2. フォントシステム */
+
+  --font-heading: "Noto Serif JP", serif;
+
+  --font-body: "Noto Sans JP", sans-serif;
+
+
+  /* 3. 文字サイズ */
+
+  --font-size-small: 14px;
+
+  --font-size-body: 16px;
+
+  --font-size-heading: 28px;
+
+  --font-size-title: 40px;
+
+
+  /* 4. 余白 */
+
+  --space-xs: 8px;
+
+  --space-sm: 16px;
+
+  --space-md: 24px;
+
+  --space-lg: 32px;
+
+  --space-xl: 48px;
+
+
+  /* 5. 角丸 */
+
+  --radius-small: 6px;
+
+  --radius-medium: 12px;
+
+  --radius-large: 24px;
+
+}
+
+/* =================================
+   基本スタイル
+================================= */
+
+body {
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+
+  font-size: var(--font-size-body);
+
+  line-height: 1.8;
+
+}
+
+
+/* 見出し */
+
+h1,
+h2,
+h3 {
+
+  font-family: var(--font-heading);
+
+  color: var(--color-text);
+
+}
+
+
+/* メイン見出し */
+
+h1 {
+
+  font-size: var(--font-size-title);
+
+}
+
+
+/* セクション見出し */
+
+h2 {
+
+  font-size: var(--font-size-heading);
+
+}
+
+
+/* セクションの余白 */
+
+section {
+
+  padding: var(--space-xl) var(--space-md);
+
+}
+
+
+/* リンク */
+
+a {
+
+  color: var(--color-primary);
+
+}
+
+
+/* ボタン */
+
+.hero a {
+
+  display: inline-block;
+
+  background-color: var(--color-primary);
+
+  color: var(--color-white);
+
+  padding: var(--space-xs) var(--space-lg);
+
+  border-radius: var(--radius-large);
+
+  text-decoration: none;
+
+}
+/* ヘッダー全体 */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+    background-color: var(--color-background);
+    padding: 20px 0 20px 10px;
+}
+
+/* ヘッダー内部 */
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 50px;
+}
+
+/* ロゴ */
+.site-logo a {
+    color: var(--color-text);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.site-logo {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+}
+/* ナビゲーション */
+.site-nav {
+  position: static;
+  flex: 1;
+  margin-left: 60px;
+  width: auto;
+}
+.site-nav ul {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+/* ナビゲーションのリンク */
+.site-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 0;
+    transition: color 0.3s;
+}
+
+/* マウスを乗せたとき */
+.site-nav a:hover {
+    color: var(--color-primary);
+}
+/* ヒーローエリア */
+.hero {
+  background-color: var(--color-background);
+  padding: 60px 40px;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-content h1 {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.hero-content p {
+  color: var(--color-text);
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.hero-button {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  transition: background-color 0.3s;
+}
+
+.hero-button:hover {
+  background-color: var(--color-text);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  display: block;
+}
+
+/* ハンバーガーメニューの基本設定 */
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* 三本線のデザイン */
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-text);
+  margin: 5px 0;
+  border-radius: 3px;
+}
+
+/* activeクラスが付いたとき */
+.message-box.active {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+/* お仕事内容のカード全体 */
+.work-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* 個々のカード */
+.work-card {
+  background-color: var(--color-white);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(53, 77, 80, 0.12);
+}
+/* カード内の画像 */
+.work-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+/* カードの見出し */
+.work-card h3 {
+  color: var(--color-text);
+  font-size: 20px;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+/* カードの説明文 */
+.work-card p {
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+/* スタッフ紹介全体 */
+.staff-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* スタッフ個人のカード */
+.staff-card {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+
+  background-color: var(--color-white);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
+}
+
+/* スタッフ写真 */
+.staff-card img {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+
+  width: 140px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+/* スタッフの名前 */
+.staff-card h3 {
+  grid-column: 2;
+  color: var(--color-text);
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+/* スタッフの紹介文 */
+.staff-card p {
+  grid-column: 2;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+.staff-role {
+  display: inline-block;
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin: 0 0 12px;
+}
+/* ブログカード全体 */
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* ブログカード */
+.blog-card {
+  background-color: var(--color-white);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* カーソルを乗せたとき */
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(53, 77, 80, 0.12);
+}
+
+/* ブログ画像 */
+.blog-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* 投稿日 */
+.blog-date {
+  color: var(--color-primary);
+  font-size: 13px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+/* 記事タイトル */
+.blog-card h3 {
+  color: var(--color-text);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+/* ブログ記事の日付 */
+.blog-article .blog-date {
+  color: var(--color-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+/* 記事本文 */
+.blog-card p {
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.blog-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+/* ブログ記事ページ */
+.blog-article {
+  max-width: 800px;
+  margin: 140px auto 60px;
+  padding: 0 24px;
+}
+
+/* 記事タイトル */
+.blog-article h1 {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* 記事画像 */
+.blog-article img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  margin: 24px auto;
+}
+
+/* 記事本文 */
+.blog-article p {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 24px;
+}
+
+/* ブログ一覧に戻るリンク */
+.blog-article a {
+  display: inline-block;
+  color: var(--color-primary);
+  text-decoration: none;
+  margin-top: 24px;
+}
+
+/* スマートフォン用 */
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-image img {
+    max-width: 400px;
+  }
+.site-header {
+  padding: 15px 20px;
+  box-sizing: border-box;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.site-logo a {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.menu-toggle {
+  display: block;
+}
+
+.site-nav {
+  display: none;
+}
+.work-cards {
+  grid-template-columns: 1fr;
+}
+ .site-nav.is-open {
+    display: block;
+  }
+  .staff-cards {
+  grid-template-columns: 1fr;
+}
+.site-nav.is-open {
+  display: block;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  width: auto;
+  margin: 0;
+  min-height: calc(100vh - 80px);
+  background-color: #F8F8F4;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 1001;
+}
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+/* スマートフォン用スタッフカード */
+.staff-card {
+  grid-template-columns: 100px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 16px;
+}
+/* スマートフォン用スタッフ写真 */
+.staff-card img {
+  width: 100px;
+  height: 120px;
+}
+.blog-cards {
+  grid-template-columns: 1fr;
+}
+}
+
+/* スマートフォン用：ブログ記事 */
+@media (max-width: 768px) {
+
+  .blog-article {
+    width: auto;
+    max-width: 100%;
+    margin: 32px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .blog-article .blog-date {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+  }
+
+  .blog-article h1 {
+    font-size: 24px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+
+  .blog-article p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+.flex-practice {
+  padding: 40px;
+}
+.flex-container {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #D8E9E7;
+}
+
+.flex-item {
+  flex-basis: 200px;
+  flex-shrink: 1;
+  padding: 20px;
+  background-color: #FFFFFF;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.item-one {
+  flex-grow: 1;
+}
+
+.item-two {
+  flex-grow: 2;
+}
+
+.item-three {
+  flex-grow: 1;
+}

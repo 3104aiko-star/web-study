@@ -1,57 +1,35 @@
-const company = "しん事業所";
-const greeting = "しん事業所へようこそ！"
+const menuButton = document.querySelector("#menu-toggle");
+const siteNav = document.querySelector(".site-nav");
 
-console.log(company);
-console.log(greeting);
+// メニューボタンをクリックしたとき
+menuButton.addEventListener("click", function () {
 
-const button = document.querySelector("#myButton");
-const message = document.querySelector("#message"); 
+  // メニューの開閉を切り替える
+  const isOpen = siteNav.classList.toggle("is-open");
 
-button.addEventListener("click", function() {message.hidden = !message.hidden;});
+  // 開閉状態をボタンに反映する
+  menuButton.setAttribute("aria-expanded", isOpen);
 
-const changeButton = document.querySelector("#changeButton");
-const changeText = document.querySelector("#changeText");
+  // ボタンの説明も変更する
+  if (isOpen) {
+    menuButton.setAttribute("aria-label", "メニューを閉じる");
+  } else {
+    menuButton.setAttribute("aria-label", "メニューを開く");
+  }
 
-changeButton.addEventListener("click", function() {
-    changeText.textContent = "私たちの想いを未来につなぐ";
-    changeText.classList.toggle("highlight");
 });
 
-const services = ["Web開発", "モバイルアプリ開発", "UI/UXデザイン", "クラウドソリューション"];
-for (let i = 0; i < services.length; i++) {
-    console.log(services[i]);
-}
+// メニュー内のリンクをクリックしたとき
+siteNav.addEventListener("click", function (event) {
 
-const companyInfo = {
-    name: "しん事業所",
-    location: "奈良県",
-    business: "web開発",
-}
-console.log(companyInfo.name);
-console.log(companyInfo.location);
-console.log(companyInfo.business);
-companyInfo.location = "大阪府";
-console.log(companyInfo.location);
+  if (event.target.closest("a")) {
+    siteNav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "メニューを開く");
+  }
 
-const serviceDetails = [
-    { name: "Web開発", description: "現代的なWebサイトの開発" },
-    { name: "モバイルアプリ開発", description: "スマートフォン用アプリの開発" },
-    { name: "UI/UXデザイン", description: "ユーザーインターフェースと体験の設計" },
-    { name: "クラウドソリューション", description: "クラウド基盤を活用したソリューションの提供" }
-];
-for (let i = 0; i < serviceDetails.length; i++) {
-    console.log(serviceDetails[i].name);
-    console.log(serviceDetails[i].description);
-}
-const serviceListElement = document.querySelector("#serviceList");
-for(const service of serviceDetails) {
-    const newItem = document.createElement("li");
-    newItem.textContent = service.name + ": " + service.description;
-    serviceListElement.append(newItem);
-}
-const menuButton = document.querySelector("#menuButton");
-const navigation = document.querySelector("#navigation");
-menuButton.addEventListener("click", function() {
-   navigation.classList.toggle("active");
+});
+menuButton.addEventListener("click", function (event) {
+  console.log(event.target);
 });
 

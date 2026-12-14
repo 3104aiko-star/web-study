@@ -25,12 +25,8 @@
 
 
   /* 2. フォントシステム */
-
-  --font-heading: "Noto Serif JP", serif;
-
-  --font-body: "Noto Sans JP", sans-serif;
-
-
+--font-heading: "Zen Maru Gothic", sans-serif;
+--font-body: "Zen Maru Gothic", sans-serif;
   /* 3. 文字サイズ */
 
   --font-size-small: 14px;
@@ -118,10 +114,12 @@ h2 {
 /* セクションの余白 */
 
 section {
-
+  max-width: 1400px;
+  margin: 0 auto;
   padding: var(--space-xl) var(--space-md);
-
+  box-sizing: border-box;
 }
+
 
 
 /* リンク */
@@ -230,7 +228,7 @@ a {
 .hero-content h1 {
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1.6;
   margin-bottom: 24px;
 }
@@ -295,7 +293,7 @@ a {
 /* お仕事内容のカード全体 */
 .work-cards {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 24px;
   margin-top: 32px;
 }
@@ -308,7 +306,7 @@ a {
 /* カード内の画像 */
 .work-card img {
   width: 100%;
-  height: 240px;
+  height: 400px;
   object-fit: cover;
   border-radius: 16px;
   display: block;
@@ -330,24 +328,111 @@ a {
   line-height: 1.8;
   margin: 0;
 }
+.information-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+  .information-layout h2 {
+  margin-bottom: 0;
+}
+/* スケジュール・ご利用案内のカード */
+.information-card {
+  background-color: var(--color-white);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
+}
+/* 一日のスケジュール */
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-list li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 16px;
+  background-color: var(--color-background);
+  border-radius: 12px;
+}
+
+.schedule-list time {
+  flex: 0 0 110px;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.schedule-list span {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.schedule-list small {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+}
+/* ご利用案内 */
+.guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 20px;
+  background-color: var(--color-background);
+  border-radius: 12px;
+}
+
+.guide-list h3 {
+  flex: 0 0 180px;
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.guide-list p {
+  flex: 1;
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
 /* スタッフ紹介全体 */
 .staff-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 /* スタッフ個人のカード */
 .staff-card {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 140px minmax(0, 2fr);
   column-gap: 20px;
   align-items: start;
 
   background-color: var(--color-white);
   border-radius: 16px;
-  padding: 24px;
+  padding: 28px;
   box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
 }
 
@@ -387,110 +472,237 @@ a {
   border-radius: 20px;
   margin: 0 0 12px;
 }
-/* ブログカード全体 */
-.blog-cards {
+/* Instagramセクション */
+.instagram-description {
+  margin: 0 0 24px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* 写真を3列に並べる */
+.instagram-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-/* ブログカード */
-.blog-card {
-  background-color: var(--color-white);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 16px rgba(53, 77, 80, 0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
+/* 写真の枠 */
+.instagram-item {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-secondary);
+  border-radius: 12px;
+  color: var(--color-text);
+  font-size: 14px;
+  overflow: hidden;
 }
-
-/* カーソルを乗せたとき */
-.blog-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(53, 77, 80, 0.12);
-}
-
-/* ブログ画像 */
-.blog-card img {
+.instagram-item img {
   width: 100%;
-  height: 200px;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.instagram-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 32px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.instagram-button:hover {
+  background-color: var(--color-text);
+}
+/* 採用セクション */
+#recruit {
+  text-align: center;
+}
+
+#recruit p {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 16px 0 0;
+}
+.recruit-contact {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recruit-contact p {
+  margin: 0;
+  padding: 14px 20px;
+  background-color: var(--color-secondary);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.recruit-contact a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.recruit-contact a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+#access a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+/* お問い合わせ */
+#contact {
+  text-align: center;
+}
+
+#contact p {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 16px 0 0;
+}
+
+.contact-info {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-info p {
+  margin: 0;
+  padding: 14px 20px;
+  background-color: var(--color-secondary);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.contact-info a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+#access a:hover {
+  background-color: var(--color-text);
+}
+/* フッター */
+.site-footer {
+  padding: 40px 24px 24px;
+  background-color: var(--color-text);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.footer-name {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer-address {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-contact {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-contact p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-contact a {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.site-footer small {
+  display: block;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 12px;
+}
+
+/* メッセージセクション */
+#message {
+  padding: 80px 24px;
+  background-color: #F8F8F4;
+}
+
+.message-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* 写真 */
+.message-image img {
+  width: 100%;
+  height: 420px;
   object-fit: cover;
   border-radius: 12px;
   display: block;
 }
 
-/* 投稿日 */
-.blog-date {
-  color: var(--color-primary);
+/* メッセージ文章 */
+.message-content {
+  color: #354D50;
+}
+
+.message-label {
+  color: #669B9A;
   font-size: 13px;
-  margin-top: 16px;
-  margin-bottom: 8px;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+.message-content h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  margin: 18px 0 24px;
 }
 
-/* 記事タイトル */
-.blog-card h3 {
-  color: var(--color-text);
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-/* ブログ記事の日付 */
-.blog-article .blog-date {
-  color: var(--color-primary);
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0 0 12px;
-}
-/* 記事本文 */
-.blog-card p {
-  color: var(--color-text);
-  font-size: 14px;
-  line-height: 1.8;
-}
-.blog-card a {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-/* ブログ記事ページ */
-.blog-article {
-  max-width: 800px;
-  margin: 140px auto 60px;
-  padding: 0 24px;
-}
-
-/* 記事タイトル */
-.blog-article h1 {
-  color: var(--color-text);
-  font-family: var(--font-heading);
-  font-size: 32px;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-
-/* 記事画像 */
-.blog-article img {
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  border-radius: 16px;
-  display: block;
-  margin: 24px auto;
-}
-
-/* 記事本文 */
-.blog-article p {
-  color: var(--color-text);
+.message-content p {
   font-size: 16px;
+  font-weight: 400;
   line-height: 2;
-  margin-bottom: 24px;
-}
-
-/* ブログ一覧に戻るリンク */
-.blog-article a {
-  display: inline-block;
-  color: var(--color-primary);
-  text-decoration: none;
-  margin-top: 24px;
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
 }
 
 /* スマートフォン用 */
@@ -563,6 +775,26 @@ a {
   align-items: flex-start;
   gap: 16px;
 }
+  .message-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  #massage {padding-bottom: 0px;
+  }
+  .message-image img {
+    height: 300px;
+  }
+
+  .message-content h2 {
+    font-size: 26px;
+  }
+  #message .message-content p:last-child {
+  margin-bottom: 0;
+}
+
+  #work {
+  padding-top: 0px;
+}
 /* スマートフォン用スタッフカード */
 .staff-card {
   grid-template-columns: 100px minmax(0, 1fr);
@@ -574,77 +806,9 @@ a {
   width: 100px;
   height: 120px;
 }
-.blog-cards {
+.work-cards {
   grid-template-columns: 1fr;
 }
-}
-
-/* スマートフォン用：ブログ記事 */
-@media (max-width: 768px) {
-
-  .blog-article {
-    width: auto;
-    max-width: 100%;
-    margin: 32px auto;
-    padding: 0 20px;
-    box-sizing: border-box;
-  }
-
-  .blog-article .blog-date {
-    display: block;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0 0 12px;
-  }
-
-  .blog-article h1 {
-    font-size: 24px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    margin-top: 0;
-    margin-bottom: 24px;
-  }
-
-  .blog-article p {
-    font-size: 15px;
-    line-height: 1.9;
-  }
-}
-.flex-practice {
-  padding: 40px;
-}
-.flex-container {
-  display: flex;
-  gap: 16px;
-  width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  background-color: #D8E9E7;
-}
-
-.flex-item {
-  flex-basis: 200px;
-  flex-shrink: 1;
-  padding: 20px;
-  background-color: #FFFFFF;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.item-one {
-  flex-grow: 1;
-}
-
-.item-two {
-  flex-grow: 2;
-}
-
-.item-three {
-  flex-grow: 1;
-}
-/* 小さなスマートフォン向け */
-@media (max-width: 480px) {
-
   .work-card {
     padding: 16px;
   }
@@ -656,5 +820,27 @@ a {
   .work-card h3 {
     font-size: 18px;
   }
+  .work-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* スマートフォン用 ご利用案内 */
+  .guide-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 
+  .guide-list h3 {
+    flex: none;
+  }
+
+  .guide-list p {
+    flex: none;
+  }
+}
+@media (max-width: 480px) {
+  .work-cards {
+  grid-template-columns: 1fr;
+}
 }
